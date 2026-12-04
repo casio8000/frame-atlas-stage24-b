@@ -1,13 +1,27 @@
 {
-  "build": "R09.14.9",
-  "cacheKey": "fa3-v14-25-20261202-card-return-02-r01",
-  "status": "GITHUB_REPLACEMENT_PACKAGE_PREPARED_NOT_DEPLOYED",
-  "programBuildId": "v14.25-20261202-card-return-02",
-  "serviceWorkerCacheKey": "fa3-v14-25-20261202-card-return-02-r01",
+  "build": "v14.25-20261204-r08-fail-closed-backup-handlers",
+  "cacheKey": "fa3-v14-25-20261204-r08-fail-closed-backup-handlers",
+  "status": "REVIEW_CANDIDATE_NOT_PUBLISHED",
+  "programBuildId": "v14.25-20261204-r08-fail-closed-backup-handlers",
+  "serviceWorkerCacheKey": "fa3-v14-25-20261204-r08-fail-closed-backup-handlers",
   "version": "v14.25",
-  "buildDate": "2026-12-02",
+  "buildDate": "2026-12-04",
   "sourceWorkspace": "APP_COMPLETENESS_DEV_20261201",
   "sourceArchiveSha256": "600129632039CC49F8F35599C7D8EDC18BD4079DDE7228264036A01BA543A48F",
-  "releaseName": "APP_COMPLETENESS_DEV_20261201 source · card-return-02 · public replacement package",
-  "releaseNotes": "Prepared 2026-12-03 from the supplied APP_COMPLETENESS_DEV_20261201 working-copy archive. Runtime assets are taken from that archive, not from github-public-candidate.zip. Public-copy-only privacy cleanup removed 18 personal mobile numbers (28 occurrences) and 5 personal-provider email addresses (6 occurrences). Service-worker cache namespace was advanced to ensure the replaced GitHub Pages build is fetched. No GitHub upload or live deployment was performed."
+  "releaseName": "FRAME ATLAS v14.25 · fail-closed backup and restore handlers R08",
+  "releaseNotes": [
+    "R06: integrity hash binds the app/schema/backup format/build/export time/device context/counts and personal-data payload.",
+    "R06: known cross-device-class restores are blocked; notes and direct-upload photos remain local unless the same browser storage context is verified. Device context is not hardware authentication.",
+    "R06: failed/volatile primary writes cannot schedule IndexedDB mirror or snapshot; mirrored state is read from and compared with the verified primary store; recovery rechecks the primary store after async IndexedDB reads.",
+    "R06: deletion tombstones persist across reload and merge; Place deletion requires a verified pre-mutation protection record; custom Place IDs colliding with bundled or retired IDs are rejected.",
+    "R06: the seven historical report targets were missing before R07. R07 now disables those controls and records their original paths/checksums; the source content remains unavailable.",
+    "R07: seven historical admin/quality report links whose original files are absent are shown as disabled, explicit source-not-available notices; no report content is fabricated.",
+    "R07: a source recovery register preserves each original path and its historical SHA-256; restore the exact original source before re-enabling any link.",
+    "R07: the source-report link guard is covered by a dedicated regression test; historical report content completeness remains HOLD.",
+    "R08: removed unsafe legacy backup/restore fallbacks from the main backup button, More-menu backup, and photo-save recovery backup. If the integrity-checked safety handlers are unavailable, each entry point now stops without applying the legacy path.",
+    "R08: the automatic pre-update snapshot message now says the download was requested and instructs the user to confirm the file in the browser download list; it no longer states that the file is already saved.",
+    "R08: six dedicated regression tests cover the main backup button, More-menu backup, photo-save recovery backup, restore input, integrity-checked handler presence, and non-premature download/save wording.",
+    "R08: photo-save recovery backup now gives a fail-closed warning if the safety export handler is unavailable and only reports a download request, not a completed download."
+  ],
+  "parentBuild": "v14.25-20261204-r07-admin-links-safeguard"
 }

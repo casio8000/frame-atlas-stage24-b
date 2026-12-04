@@ -102,9 +102,9 @@ function card(c,detail=false){
   const overflowMedia=visibleMedia.slice(1);
  const hasVerifiedShot=actuals.some(a=>a.imageType!=='MUSIC_VIDEO_PROMOTIONAL_STILL');
  const missingShot=hasVerifiedShot?'':'<span class="badge unlinked">실제 촬영 이미지 미확보</span>';
- const imgMarkup=inlineMedia.length?`${referencePreviewOnly?'<div class="media-reference-notice">실제 촬영 이미지 미확보 · 아래 사진은 장소·작품·분위기 참고이며 해당 장소의 촬영 장면으로 확인된 것은 아닙니다.</div>':''}${inlineMedia.map(imageSlot).join('')}`:'<div class="media-empty">실제 촬영 이미지 미확보 · 촬영 근거 원문은 아래에서 확인할 수 있습니다.</div>';
-  const overflowMarkup=overflowMedia.length?`<details class="case-reference-assets"><summary>${items.length?`추가 사례 이미지 ${overflowMedia.length}건 · 실제 촬영/프로모션 구분은 이미지 표기 확인`:`추가 장소·작품·분위기 참고 이미지 ${overflowMedia.length}건 · 해당 장소 촬영 여부 확인 필요`}</summary><div class="case-reference-grid">${overflowMedia.map(imageSlot).join('')}</div></details>`:'';
- const referenceMarkup=referenceItems.length&&!referencePreviewOnly?`<details class="case-reference-assets"><summary>장소·작품·분위기 참고 이미지 ${referenceItems.length}건 · 해당 장소 촬영 여부 확인 필요</summary><div class="case-reference-grid">${referenceItems.map(imageSlot).join('')}</div></details>`:'';
+ const imgMarkup=inlineMedia.length?`${referencePreviewOnly?'<div class="media-reference-notice">실제 촬영 이미지 미확보 · 아래 사진은 장소 또는 분위기 참고이며 실제 촬영 장면이 아닙니다.</div>':''}${inlineMedia.map(imageSlot).join('')}`:'<div class="media-empty">실제 촬영 이미지 미확보 · 촬영 근거 원문은 아래에서 확인할 수 있습니다.</div>';
+  const overflowMarkup=overflowMedia.length?`<details class="case-reference-assets"><summary>${items.length?`추가 사례 이미지 ${overflowMedia.length}건 · 실제 촬영/프로모션 구분은 이미지 표기 확인`:`추가 장소·분위기 참고 이미지 ${overflowMedia.length}건 · 실제 촬영 이미지 아님`}</summary><div class="case-reference-grid">${overflowMedia.map(imageSlot).join('')}</div></details>`:'';
+ const referenceMarkup=referenceItems.length&&!referencePreviewOnly?`<details class="case-reference-assets"><summary>장소·분위기 참고 이미지 ${referenceItems.length}건 · 실제 촬영 이미지 아님</summary><div class="case-reference-grid">${referenceItems.map(imageSlot).join('')}</div></details>`:'';
  const sourceLink=src?`<a href="${escapeHTML(src)}" target="_blank" rel="noopener noreferrer">촬영 근거 원문 ↗</a>`:'';
  const supportingSourceRows=(c.supportingSources||[]).filter(x=>safeURL(x.url));
  const supportingLinks=supportingSourceRows.map(x=>`<a href="${escapeHTML(safeURL(x.url))}" target="_blank" rel="noopener noreferrer">${escapeHTML(x.publisher||'보조 출처')} · ${escapeHTML(x.title||'근거 자료')} ↗</a>`).join('');

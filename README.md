@@ -1,17 +1,66 @@
-# FRAME ATLAS 3.0 — GitHub Pages 교체 패키지
+# FRAME ATLAS 3.0 — R08 fail-closed backup and restore handlers
 
-이 패키지는 사용자가 제공한 `APP_COMPLETENESS_DEV_20261201` 작업본에서 웹앱 게시에 필요한 파일만 추려 만든 단일 교체 후보입니다.
+- Candidate build: `v14.25-20261204-r08-fail-closed-backup-handlers`
+- Service Worker cache: `fa3-v14-25-20261204-r08-fail-closed-backup-handlers`
+- Direct parent: R07 `v14.25-20261204-r07-admin-links-safeguard`
+- Official preserved baseline: FRAME ATLAS 3.0 v14.09
+- Status: **isolated review candidate — not published, not production-approved**
 
-- 앱 빌드 표기: `v14.25-20261202-card-return-02`
-- 서비스워커 캐시: `fa3-v14-25-20261202-card-return-02-r01`
-- 게시 대상: 기존 GitHub Pages 저장소의 웹 루트
-- 서버 설치나 npm 패키지 설치는 필요하지 않은 정적 웹앱입니다.
+## R06 corrections
 
-## 교체 절차
+1. **Backup integrity and provenance:** the new integrity envelope includes app/schema/format/build/export time/device context/counts and all personal-data fields in the SHA-256 projection. Missing/invalid SHA values and unknown or unsupported backup builds fail closed. Older supported backup formats remain merge-only where their payload is partial.
+2. **Device-local records:** known cross-device-class restores (for example Windows PC ↔ iPhone/iPad) are blocked. Memo (`notes`) and direct-upload photos (`photoUploads`) are preserved from the current device unless source and destination report the same origin storage-context token. Missing or mismatched tokens do not import those fields.
+3. **Primary-store safety:** a failed or volatile primary localStorage write no longer schedules an IndexedDB mirror or automatic snapshot. The mirror reads back the persisted primary data, compares it with the live app state, and verifies IndexedDB readback before marking success.
+4. **Recovery race protection:** asynchronous IndexedDB recovery rechecks the primary store and app state immediately before applying a fallback copy; a newer valid primary is not overwritten.
+5. **Deletion history:** base and custom Place deletion tombstones are retained across startup and merges. Place deletion requires a pre-mutation protection record. Older backups cannot silently clear current deletion tombstones.
+6. **ID namespace:** custom Place IDs colliding with bundled base IDs or retired catalog IDs are rejected during backup validation and again before apply.
+7. **All-page identity:** the home, ShootCase archive and Editorial gallery pages declare the same candidate build/cache/review identity. The current and newest compatible pre-update snapshot discovery from R05 is preserved.
 
-1. 기존 GitHub 저장소를 별도 백업합니다.
-2. ZIP의 최상위 파일과 `assets/`, `icons/` 폴더를 저장소 웹 루트에 반영합니다.
-3. GitHub Pages가 저장소 루트(또는 기존 설정된 폴더)를 게시하도록 기존 설정을 유지합니다.
-4. 게시 후 Edge에서 강력 새로고침하고 앱 빌드 표기와 주요 기능을 확인합니다.
+## Verified source/data inventory
 
-이 ZIP은 게시 준비물입니다. GitHub 저장소에 업로드하거나 Pages를 실제 배포한 결과물은 아닙니다.
+- Place catalog: **637 unique IDs** (169 base + 468 additions)
+- Actual ShootCase archive: **92 unique IDs**
+- Location-reference archive: **179 unique IDs**
+- Reference-to-case relations: 33, with 0 unresolved case IDs
+- Map coordinate rows: 637, with 0 invalid/foreign rows
+- Jeju catalog rows: 25
+- Six protected core files (base/addition catalog, map coordinates, ShootCase archive, location references and image library) are byte-identical to both R03 and direct parent R05.
+
+## Verification completed in this candidate
+
+- 16 backup build compatibility acceptance/rejection cases.
+- Synthetic backup round-trip over 15 personal-data fields; tampered payload and tampered device-provenance values rejected.
+- Legacy v2 backup and converted pre-update snapshots remain merge-only.
+- Snapshot lookup prefers the current R06 snapshot and otherwise chooses the newest valid compatible prior snapshot; corrupt/future/mismatched-key candidates are skipped without changing storage.
+- **14/14 R06 synthetic regression probes PASS:** device-class blocks, storage-context field policy, tombstone persistence/merge behavior, custom Place ID collision detection, primary save readback, failed-write mirror suppression and recovery race recheck.
+- 24 executable inline JavaScript blocks, 46 external JavaScript files and 7 CSS files pass syntax/parse checks.
+- Service Worker: 66 shell entries, 20 cohort entries; no missing local shell paths.
+
+## R06 findings and later corrections
+
+1. At R06, seven admin/quality-screen links still targeted report files absent from this source package and GitHub `main`. R07 changed these links to disabled “원문 미확보” notices and preserved exact paths/checksums. The seven original report files remain unrecovered.
+2. RAM STUDIO (`fa3-new-269`) still displays a place-promotional YouTube thumbnail, not an actual MV shoot still. Direct image endpoint response and in-app image rendering are unverified. It was not replaced with an unrelated studio photo.
+3. Jeju has 25 catalog rows and is included in nationwide source bounds, but first-viewport visibility is not visually verified in a real Kakao map.
+4. The JAN Beach signed CDN reference URL has a reported expiry of 2026-12-31; it needs a verified replacement/refresh before that date.
+5. The storage-context token is a browser storage-context signal, not cryptographic hardware identity. Cloned profiles on the same device class are not proven to be the same physical device.
+6. Real Windows Edge interaction, physical iPhone Safari, live remote-image loading, actual user-data restore, and deployment remain untested.
+
+**R06 was not release-cleared.** Do not interpret its source/synthetic PASS results as a completed Edge/iPhone or live deployment test. R07 and R08 record later corrections and the remaining release blockers.
+
+No official v14.09 source, R03/R05 parent, live GitHub repository, browser storage, personal backup, user notes, projects, favorites or uploaded photos were modified by this package build.
+
+
+## R07 admin/quality report-link safeguard
+
+- Seven historical report links whose original source files are absent are now non-clickable “원문 미확보” notices. They no longer send users to missing targets.
+- `SOURCE_REPORT_RECOVERY_REGISTER_20261204.md` preserves all seven source paths and historical checksums. The actual source content has not been recreated.
+- Dedicated R07 regression tests verify each disabled target, checksum, and absence of active dead hrefs.
+- This improves link behavior but does not close the content-recovery gate for the admin/quality screen.
+
+
+## R08 fail-closed handler correction
+
+- The legacy `exportBackup()` / `handleRestore()` implementations remain in the source for history, but no UI entry point falls back to them if the integrity-checked `window.exportBackup` / `window.handleRestore` handlers are unavailable. The main backup button, More-menu backup and photo-save recovery backup all stop with an explicit warning; restore stops and clears the selected file input.
+- The pre-update snapshot and photo-save recovery messages describe a download request, not an already completed save. The user is instructed to verify the file in the browser download list.
+- Six R08-specific regression tests cover the main backup button, More-menu backup, photo-save recovery backup, restore input, integrity-checked handler presence and non-premature download/save wording.
+- R07 historical admin-report notices and their SHA-256 recovery register remain unchanged.
