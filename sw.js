@@ -1,8 +1,5 @@
 'use strict';
-const SCOPE_PATH = new URL(self.registration.scope).pathname;
-const SCOPE_TOKEN = SCOPE_PATH.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "root";
-const CACHE_PREFIX = "fa3-" + SCOPE_TOKEN + "-";
-const V = CACHE_PREFIX + "v14-25-image-display-fixes-20261202-r02";
+const V="fa3-v14-25-20261202-card-return-02-r01";
 const SHELL=[
   "./",
   "index.html",
@@ -36,7 +33,6 @@ const SHELL=[
   "assets/photo-cover-overrides-stage23-r09-5-verified-additions.js",
   "assets/photo-cover-overrides-stage23-r09-6-review-hold.js",
   "assets/photo-cover-address-assignment-stage23-r09-7.js",
-  "assets/photo-cover-repairs-stage24-20261202.js",
   "assets/editorial-reference-library.js",
   "assets/photo-mood-references-v14.17.js",
   "places-200.js",
@@ -71,11 +67,11 @@ const SHELL=[
   "icons/icon-512.png",
   "icons/icon-512-maskable.png"
 ];
-const COHORT=new Set(["assets/shootcase-evidence-v14.16.js","assets/location-resolution.R01.js","index.html","runtime-audit.js","v14.25-requested-completion.css","assets/map-coordinates-637-final.js","assets/map-engine-kakao-adapter-r0912.js","assets/address-coordinate-overrides-r0914-1-additions.js","shoot-case-library.html","editorial-reference-gallery.html","assets/place-content-relations.js","assets/shoot-case-library.js","assets/place-image-selection-r09-14-6.js","assets/place-image-repairs-r09-14-7.js","assets/photo-cover-repairs-stage24-20261202.js","assets/location-resolution.R09.14.7-visual-reference-additions.js","assets/location-resolution.R09.14.7-place-image-index.js","assets/shoot-location-reference-library.js","assets/actual-shoot-cases.js","assets/shoot-location-references.js"]);
+const COHORT=new Set(["assets/shootcase-evidence-v14.16.js","assets/location-resolution.R01.js","index.html","runtime-audit.js","v14.25-requested-completion.css","assets/map-coordinates-637-final.js","assets/map-engine-kakao-adapter-r0912.js","assets/address-coordinate-overrides-r0914-1-additions.js","shoot-case-library.html","editorial-reference-gallery.html","assets/place-content-relations.js","assets/shoot-case-library.js","assets/place-image-selection-r09-14-6.js","assets/place-image-repairs-r09-14-7.js","assets/location-resolution.R09.14.7-visual-reference-additions.js","assets/location-resolution.R09.14.7-place-image-index.js","assets/shoot-location-reference-library.js","assets/actual-shoot-cases.js","assets/shoot-location-references.js"]);
 const shellUrl=f=>new URL(f,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(f=>new Request(shellUrl(f),{cache:'reload'}))))));
 // Do not take control of documents still open under the older release.
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(CACHE_PREFIX)&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('fa3-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url),scope=new URL(self.registration.scope);
  if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;

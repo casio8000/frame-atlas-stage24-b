@@ -23,7 +23,7 @@ function referenceImageAssetsFor(r){
  for(const id of (Array.isArray(r.referenceImageAssetIds)?r.referenceImageAssetIds:[])){const found=referenceAssetRegistry.get(String(id));if(found)raw.push(found);}
  if(r.referenceImageUrl)raw.push({assetId:(r.referenceImageAssetIds||[])[0]||'',url:r.referenceImageUrl,sourcePageUrl:r.referenceImageSourceUrl||'',type:r.referenceImageType||'PLACE_REFERENCE_IMAGE',caption:r.referenceImageCaption||'',auditStatus:r.referenceImageAuditStatus||'',rightsStatus:r.rightsStatus||''});
  const seen=new Set();
- return raw.map(a=>{const sourcePageUrl=safeURL(a.sourcePageUrl||r.referenceImageSourceUrl||(Array.isArray(r.sourceUrls)?r.sourceUrls[0]:''));return {...a,sourcePageUrl,url:safeImageURL(a.url||a.imageUrl||'',sourcePageUrl)};}).filter(a=>{if(!a.url)return false;const k=a.assetId||a.url;if(seen.has(k))return false;seen.add(k);return true;});
+ return raw.map(a=>{const sourcePageUrl=safeURL(a.sourcePageUrl||r.referenceImageSourceUrl||(Array.isArray(r.sourceUrls)?r.sourceUrls[0]:''));return {...a,sourcePageUrl,url:safeImageURL(a.url||a.imageUrl||'',sourcePageUrl)};}).filter(a=>{if(!a.url)return false;const id=a.assetId?'id:'+a.assetId:'',url='url:'+a.url;if(seen.has(url)||(id&&seen.has(id)))return false;seen.add(url);if(id)seen.add(id);return true;});
 }
 function imageTypeLabel(type){return type==='ACTUAL_SHOOT_IMAGE'?'실제 촬영 이미지 · 사례 참고':type==='MOOD_REFERENCE_IMAGE'?'분위기 참고':'장소 자체 참고';}
 const QA7_MISSING_PRIMARY=new Set(["R03-KTO-22-a3795d","R-PL-028","CAND-20261030-029"]);

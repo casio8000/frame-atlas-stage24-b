@@ -7246,8 +7246,8 @@
       "actualShootEvidenceStatus": "CASE_LINKED_REFERENCE_ONLY; EXACT_FRAME_UNVERIFIED",
       "verificationLimit": "장소 자체의 참고사진과 사례 연결을 보존한다. 사진이 해당 작품의 실제 촬영 프레임이거나 정확한 카메라 위치를 보여준다고 단정하지 않는다. Place ID는 발급하지 않았다.",
       "baseline18Match": false,
-      "referenceImageUrl": "https://www.ito.or.kr/images/bbs/galleryko/2021/middle/seogu_incheonasiadeujugyeonggijang_%282%29.jpg",
-      "referenceImageSourceUrl": "https://www.ito.or.kr/bbs/bbsMsgDetail.do?bcd=galleryko&msg_seq=429&pgno=4",
+      "referenceImageUrl": "https://www.insiseol.or.kr/sport/asiad/img/contents/facility.jpg",
+      "referenceImageSourceUrl": "https://www.insiseol.or.kr/sport/asiad/introduce/facility.jsp", "previousReferenceImageEvidence":{"url":"https://www.ito.or.kr/images/bbs/galleryko/2021/middle/seogu_incheonasiadeujugyeonggijang_%282%29.jpg","sourceUrl":"https://www.ito.or.kr/bbs/bbsMsgDetail.do?bcd=galleryko&msg_seq=429&pgno=4","status":"HTML_NOT_IMAGE_2026_12_03"}, "replacementReferenceImageEvidence":{"status":"HTTP_200_IMAGE_JPEG_EDGE_DECODED_2026_12_02_CHECKPOINT","use":"PLACE_REFERENCE_IMAGE_ONLY","rights":"UNKNOWN"},
       "referenceImageType": "PLACE_REFERENCE_IMAGE",
       "referenceImageAssetIds": [
         "ASSET-R03-KTO12-INCHON-ASiad"
